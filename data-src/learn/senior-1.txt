@@ -1,0 +1,70 @@
+!goal: Arxitektura qarorlarini trade-off bilan asoslash, texnik yo'nalishni belgilash, performance, xavfsizlik va ishonchlilikni tizim darajasida boshqarish hamda boshqa dasturchilarni o'stirish.
+!stages: Recruiter suhbati: tajriba ko'lami va kutishlar | Chuqur texnik suhbat: platforma, React ichki ishlashi, TypeScript | Frontend system design (45–60 daqiqa) | Yetakchilik suhbati: qarorlar, kelishmovchilik, mentorlik | Yakuniy suhbat va taklif
+!prep: 4–5 ta katta ishingizni "muammo, variantlar, qaror, natija" ko'rinishida raqamlar bilan yozing | System design'ni talab, ma'lumot, holatlar, performance, xavfsizlik, kuzatuv tartibida mashq qiling | Muvaffaqiyatsiz qaroringiz va undan chiqargan saboqni tayyorlang | Kompaniya mahsulotini ochib, 2–3 ta yaxshilash g'oyasini asoslang
+!mistakes: Talablarni aniqlamasdan yechim chizishni boshlash | Yangi texnologiyani sababsiz tavsiya qilish | Trade-off aytmasdan qat'iy hukm chiqarish | Jamoa va biznesga ta'sirni umuman tilga olmaslik | Avvalgi jamoani ayblash
+
+@hr
+Q: Qabul qilgan eng muhim arxitektura qaroringiz haqida gapiring.
+A: Kontekstdan boshlang: jamoa, muammo va cheklovlar (muddat, mavjud kod, ko'nikmalar). Ko'rib chiqilgan kamida ikki variant va ularning trade-off'larini ayting, keyin tanlov mezonini. Qarorni qanday kelishganingizni (hujjat, prototip, muhokama) va bosqichma-bosqich joriy etganingizni tushuntiring. Natijani o'lchov bilan bering. Oxirida bugun nimani boshqacha qilgan bo'lardingiz — shu qism sizning chuqur fikrlashingizni ko'rsatadi.
+K: kontekst,cheklov,muammo; variant,muqobil,trade-off; kelish,rfc,prototip; natija,raqam,o'lcha; boshqacha,saboq
+
+Q: Jamoada jiddiy texnik kelishmovchilikni qanday hal qilgansiz?
+A: Avval bahsni odamlardan ajratib, umumiy mezonlarni yozdiraman: nimani optimallashtiryapmiz va qaysi xavf muhim. Har tomon o'z yondashuvini qisqa hujjatda bayon qiladi, kerak bo'lsa vaqt chegarasi bilan prototip qilamiz. Qaytarsa bo'ladigan qarorlarda tez tanlaymiz, qaytmas qarorlarda chuqurroq tekshiramiz. Qaror qabul qiluvchi aniq bo'lsin. Rozi bo'lmagan ham keyin to'liq qo'llab-quvvatlaydi.
+K: mezon,maqsad,xavf; hujjat,prototip,dalil; qaytar,reversible; qaror,egasi; qo'llab,rozi emas
+
+Q: Dasturchilarni qanday o'stirasiz?
+A: Har kim bilan maqsadini aniqlayman va unga biroz qiyinroq, lekin xavfsiz vazifa beraman. Javob aytishdan ko'ra savol bilan yo'naltiraman, dizayn qarorlarini birga muhokama qilamiz. Review'da sababni tushuntiraman, muntazam bir-birga uchrashuvlar o'tkazaman, muvaffaqiyatini ko'rinadigan qilaman. Natijani ham ayta oling: kim qanday mas'uliyat ola boshladi. Bilim bitta odamda qolmasligi uchun hujjat va juftlikda ishlash.
+K: maqsad,individual; vazifa,mas'uliyat,deleg; savol,tushuntir,review; uchrashuv,1:1,mentor; natija,hujjat
+
+Q: Katta incident paytida qanday harakat qilasiz?
+A: Birinchi maqsad — zararni to'xtatish: rollback, feature flag'ni o'chirish. Rollar aniq: kim muvofiqlashtiradi, kim tekshiradi, kim xabar beradi. Qisqa va muntazam yangilanishlar yuborib turaman. Tinchlangach, ayblovsiz post-mortem: xronologiya, asl sabablar, nega tezroq sezmadik, aniq egasi va muddati bor chora-tadbirlar. Chora faqat "ehtiyot bo'lamiz" emas, tizimli bo'lishi kerak: test, alert, bosqichli release.
+K: rollback,flag,to'xtat; rol,xabar,muvofiq; post-mortem,ayblovsiz,blameless; sabab,chora,egasi; monitoring,alert,test
+
+Q: Refaktoringni biznesga qanday asoslaysiz?
+A: Texnik go'zallik emas, ta'sirni ko'rsataman: yetkazib berish tezligi, xatolar soni, incidentlar, yangi odamni jalb qilish vaqti, sahifa tezligi va konversiya. Hozirgi holatni o'lchayman, kutilayotgan foyda va xarajatni aytaman, bosqichlarga bo'laman — har bosqich o'zi qiymat beradi. Mahsulot rejasi bilan bog'layman: kelasi chorakda shu qismda ko'p ish bo'lsa, tozalash vaqti hozir.
+K: biznes,ta'sir,tezlik,xato; o'lcha,metrika; bosqich,qiymat; reja,roadmap,xarajat
+
+Q: Muddat bilan sifat to'qnashsa, qanday qaror qilasiz?
+A: Muddat nima uchun qat'iy ekanini aniqlayman. Hajm, muddat va sifatdan qaysi biri moslashuvchanligini rahbarlar bilan ochiq kelishaman. Odatda hajmni qisqartiraman; xavfsizlik, ma'lumot yaxlitligi va asosiy yo'lni qurbon qilmayman. Olingan qarzni yozib, qaytarish muddatini belgilayman. Xavfni sodda tilda aytaman va qarorni hujjatlashtiraman, toki keyin kutilmagan bo'lmasin.
+K: hajm,scope; xavfsiz,ma'lumot,minimal; xavf,ochiq,kelish; qarz,hujjat,muddat
+
+Q: Jamoaga yangi texnologiya joriy qilishni qanday boshqarasiz?
+A: Avval muammoni yozaman: mavjud vosita nimada yetmayapti. Muqobillarni mezonlar (yetuklik, jamoa ko'nikmasi, migratsiya narxi, hamjamiyat) bo'yicha solishtiraman. Qisqa RFC yozib fikr yig'aman, kichik va xavfsiz joyda pilot qilaman, muvaffaqiyat mezonini oldindan belgilayman. Ma'qul bo'lsa — qo'llanma, shablon va migratsiya rejasi; bo'lmasa — bekor qilishga ham tayyorman.
+K: muammo,ehtiyoj; mezon,solishtir,narx; rfc,fikr; pilot,sinov; qo'llanma,migratsiya,bekor
+
+Q: Muvaffaqiyatsiz qaroringiz va undan olgan saboq?
+A: Haqiqiy va yetarlicha jiddiy misol tanlang: masalan, erta abstraksiya, ehtiyojsiz murakkab state yechimi yoki baholanmagan migratsiya. O'sha paytdagi mantiqingizni, qayerda xato bo'lganini, oqibatni va uni qanday tuzatganingizni ayting. Eng muhimi — endi qaror qabul qilish jarayoningizda nima o'zgargani: kichik tajriba, orqaga qaytish yo'li, erta fikr olish. Mas'uliyatni o'zingizga oling.
+K: qaror,xato; oqibat,ta'sir; tuzat,qaytar; saboq,endi,jarayon; mas'uliyat
+
+@htmlcss
+Q: CSR, SSR, SSG va streaming'dan qaysi birini qachon tanlaysiz?
+A: SSG — mazmun hamma uchun bir xil va kam o'zgaradi (hujjat, blog): eng tez va arzon; ISR uni vaqti-vaqti bilan yangilaydi. SSR — so'rovga bog'liq mazmun va SEO kerak. CSR — login ortidagi, kuchli interaktiv ichki vositalar. Streaming SSR tayyor qismlarni darhol yuborib, sekin ma'lumotni Suspense bilan keyin to'ldiradi. Bitta ilovada sahifalar bo'yicha aralash strategiya normal; server narxi va kesh imkoniyati ham mezon.
+K: ssg,statik; ssr,server,seo; csr,klient,interaktiv; streaming,suspense; aralash,kesh,narx
+
+Q: Hydration nima va qanday muammolar keltiradi?
+A: Server yuborgan HTML'ga klientda React hodisalar va state'ni ulashi. Muammolar: JavaScript yuklanguncha sahifa ko'rinadi, lekin javob bermaydi; katta daraxtni hydrate qilish asosiy oqimni band qiladi; server va klient natijasi farq qilsa (vaqt, window, random) mismatch xatosi. Yechimlar: kamroq klient kodi (server komponentlar, islands), Suspense bilan tanlab hydrate qilish, muhitga bog'liq narsani effectda ko'rsatish.
+K: server html,ulash,event; javob bermaydi,inp,og'ir; mismatch,farq; rsc,islands,suspense,kamaytir
+
+Q: INP yomon chiqyapti. Qanday tahlil qilasiz?
+A: Avval real foydalanuvchi ma'lumotidan qaysi sahifa va qaysi harakat sekinligini aniqlayman. INP uch qismdan iborat: kirish kechikishi (asosiy oqim band), handler ishlash vaqti va keyingi chizishgacha kechikish. Mos yechim: uzun vazifalarni bo'lish va yield, og'ir ishni keyinga yoki worker'ga, shoshilinch bo'lmagan renderni transition, DOM hajmini kamaytirish, content-visibility, uchinchi tomon skriptlarini cheklash. Keyin qayta o'lchayman.
+K: real,rum,field; input delay,kechikish; processing,handler; presentation,paint,dom; yield,worker,transition
+
+Q: Katta ilovada yuklanish performance'ini qanday boshqarasiz?
+A: Performance budget qo'yaman (JavaScript hajmi, LCP) va CI'da tekshiraman — aks holda yaxshilanish tezda yo'qoladi. Route va komponent bo'yicha code splitting, umumiy bog'liqliklarni oqilona bo'lish, kritik resurslarga preconnect va preload, asosiy rasmga fetchpriority, shriftni subset qilish, CDN va uzoq muddatli kesh. Uchinchi tomon skriptlari uchun egasi va asoslash talab qilaman. Real foydalanuvchi metrikalari dashboardi bo'ladi.
+K: budget,ci; splitting,lazy; preload,preconnect,fetchpriority; cdn,kesh; uchinchi tomon,skript,monitoring
+
+Q: Frontend xavfsizligini CSP va supply chain jihatidan qanday kuchaytirasiz?
+A: CSP'ni nonce yoki hash asosida qat'iy yozaman, avval Report-Only rejimida buzilishlarni yig'aman. Trusted Types DOM XSS'ni cheklashga yordam beradi. Bog'liqliklar: lock fayl va npm ci, yangi paketni ko'rib chiqish, avtomatik zaiflik skaneri, yangi chiqqan versiyani biroz kutib olish, tashqi skriptlarga SRI. Maxfiy kalitlar frontend bundle'ga tushmasligi CI'da tekshiriladi. Clickjacking'ga frame-ancestors.
+K: csp,nonce,hash; report-only; lock,npm ci,audit; sri,trusted types; maxfiy,kalit,frame-ancestors
+
+Q: SPA uchun autentifikatsiya arxitekturasini qanday tanlaysiz?
+A: Zamonaviy tavsiya — Authorization Code oqimi PKCE bilan; implicit flow eskirgan. Eng xavfsiz variantlardan biri BFF: tokenlar serverda qoladi, brauzerga faqat HttpOnly, Secure, SameSite sessiya cookie beriladi. Shunda XSS tokenni o'qiy olmaydi, CSRF himoyasi esa kerak. Sof SPA'da access token xotirada, qisqa muddatli, refresh token rotatsiyasi bilan. Ruxsat tekshiruvi doim serverda; UI faqat ko'rsatadi yoki yashiradi.
+K: pkce,authorization code; bff,server; httponly,cookie,samesite; qisqa,rotatsiya,xotira; server ruxsat,csrf
+
+Q: Production'da frontendni qanday kuzatasiz (observability)?
+A: Uch yo'nalish: xatolar (stack trace, maxfiy tarzda yuklangan source map, release versiyasi), performance (real foydalanuvchidan Core Web Vitals) va mahsulot signallari (asosiy yo'l muvaffaqiyati). Alert shovqinli bo'lmasin: foydalanuvchiga ta'sir qiladigan chegaralar. Har release'dan keyin solishtiraman, yomonlashsa rollback. Loglarda shaxsiy ma'lumot va tokenlar bo'lmasligini tekshiraman.
+K: xato,sentry,source map; core web vitals,rum,performance; alert,chegara; release,rollback; shaxsiy,maxfiy
+
+Q: Accessibility'ni butun jamoada qanday ta'minlaysiz?
+A: Maqsad darajani kelishaman (odatda WCAG 2.2 AA) va uni "tayyor" mezoniga kiritaman. Eng katta ta'sir — dizayn tizimida to'g'ri komponentlar: fokus, klaviatura, kontrast, ARIA bir marta yaxshi qilinadi. Lint va axe testlari CI'da, lekin avtomatika muammolarning faqat bir qismini topadi — klaviatura va ekran o'quvchida qo'lda tekshiruv ham rejalashtiriladi. Dizaynerlarni jarayonning boshida jalb qilaman.
+K: wcag,mezon; dizayn tizim,komponent; axe,lint,ci; qo'lda,klaviatura,ekran o'quvchi; dizayner,erta

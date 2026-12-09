@@ -1,0 +1,176 @@
+!goal: Vazifani mustaqil oxiriga yetkazish, JavaScript'ning ichki ishlashini (closure, this, event loop) tushuntirish, React'da toza va tez komponentlar yozish. Suhbatdosh "nega aynan shunday?" degan savolga javob kutadi.
+!stages: HR suhbati: tajriba va motivatsiya | Texnik suhbat: JavaScript va React bo'yicha chuqurroq savollar (45–60 daqiqa) | Jonli kod yoki uy vazifasi: API bilan ishlaydigan komponent | Jamoa yetakchisi bilan suhbat va taklif
+!prep: Har bir mavzuga "nima, nega, qachon ishlatmayman" shaklida javob tayyorlang | Debounce, deep copy, Promise.all kabi kichik funksiyalarni qo'lda yozib mashq qiling | Loyihangizdagi bitta optimizatsiya yoki xatoni STAR usulida gapirib bering | React hujjatidagi "You Might Not Need an Effect" bo'limini o'qing | Jonli kodda avval reja ayting, keyin yozing
+!mistakes: useMemo va useCallback'ni "doim yaxshi" deb aytish | Xato va yuklanish holatlarini unutish | Kod yozayotganda jim qolish | Kutubxona nomini aytib, qanday muammoni hal qilishini bilmaslik | Test topshiriqni README'siz va deploy'siz topshirish
+
+@hr
+Q: Oxirgi loyihangizdagi eng qiyin muammo va uni qanday hal qilganingizni aytib bering.
+A: STAR usulida javob bering: Vaziyat (qanday loyiha), Vazifa (nima buzilgan yoki nima kerak edi), Harakat (siz aynan nima qildingiz — tekshirdingiz, variantlarni solishtirdingiz), Natija (nima yaxshilandi, imkon bo'lsa raqam bilan). Masalan: qidiruvda har harfda so'rov ketib, natijalar aralashib ketayotgan edi; debounce va AbortController qo'shdim, so'rovlar keskin kamaydi va xato yo'qoldi. Oxirida nimani o'rganganingizni ayting.
+K: muammo,qiyin,xato; tekshir,qidir,sabab,variant; qildim,qo'shdim,tuzatdim; natija,kamay,tezlash,o'rgandim
+
+Q: Code review'da kodingiz qattiq tanqid qilinsa nima qilasiz?
+A: Tanqid shaxsimga emas, kodga ekanini yodda tutaman. Har bir izohni o'qib, tushunmaganimni aniq so'rayman, nega bunday tavsiya qilinayotganini o'rganaman. Rozi bo'lmasam, dalil yoki misol bilan o'z fikrimni aytaman, lekin jamoa qarorini qabul qilaman. Takrorlanayotgan izohlarni o'zimga tekshiruv ro'yxati qilib olaman. Bu javob o'sishga ochiqligingizni ko'rsatadi.
+K: kod,shaxs; so'ra,tushun; dalil,fikr,muhokama; o'rgan,ro'yxat,takror
+
+Q: Vazifa muddatida ulgurmayotganingizni sezsangiz?
+A: Oxirgi kunni kutmayman: sababni tushunishim bilan rahbar yoki jamoaga aytaman. Nima tayyor, nima qolgani va qancha vaqt kerakligini aniq ko'rsataman. Variant taklif qilaman: avval eng muhim qismni topshirish, hajmni qisqartirish yoki yordam so'rash. Keyingi safar baholashda vazifani mayda bo'laklarga ajratib, noaniq joylarni oldindan tekshiraman.
+K: erta,darhol,oldindan; ayt,xabar,rahbar; variant,qisqartir,yordam,muhim; bo'lak,baho,reja
+
+Q: Yangi texnologiyani qanday o'rganasiz?
+A: Rasmiy hujjatdan boshlayman, keyin kichik amaliy loyiha yasayman — faqat video ko'rish bilimni mustahkamlamaydi. Nima uchun bu vosita paydo bo'lganini va qaysi muammoni hal qilishini tushunishga harakat qilaman. O'rganganimni yozib boraman yoki kimgadir tushuntiraman. Aniq misol keltiring: yaqinda nimani qanday o'rganganingiz va qayerda qo'llaganingiz.
+K: hujjat,documentation; amaliy,loyiha,mashq; nega,muammo; misol,yaqinda,qo'lla,yozib
+
+Q: Jamoada kelishmovchilik bo'lgan holatni ayting.
+A: Haqiqiy, kichik misol tanlang: masalan, state'ni qayerda saqlash bo'yicha turli fikr. Ayting: avval hamkasbning sababini tingladim, o'z dalilimni misol bilan ko'rsatdim, kerak bo'lsa kichik prototip qildik va umumiy mezon (soddalik, muddat) bo'yicha qaror qildik. Natijada kim "yutgani" emas, mahsulot uchun nima yaxshi bo'lgani muhim ekanini ta'kidlang.
+K: tingla,eshit; dalil,misol,prototip; mezon,qaror,kelish; natija,mahsulot,jamoa
+
+Q: Keyingi bir yilda nimaga erishmoqchisiz?
+A: Aniq va kompaniyaga mos maqsad ayting: React va TypeScript'ni chuqurlashtirish, test yozishni odatga aylantirish, kichik xususiyatni boshidan oxirigacha mustaqil olib borish. Qanday erishishingizni ham qo'shing: loyihalar, hujjat, review'dan o'rganish. "Senior bo'laman" deyish o'zi yetarli emas — bosqichlarni ko'rsating. Kompaniya sizga bunda qanday yordam berishini so'rash ham o'rinli.
+K: typescript,react,test,arxitektura; mustaqil,xususiyat,mas'uliyat; o'rgan,loyiha,reja
+
+Q: Nega aynan sizni ishga olishimiz kerak?
+A: Uch dalil keltiring va har birini misol bilan asoslang: kerakli texnik asos (vakansiyadagi talablarga mos loyiha), mas'uliyat (vazifani oxiriga yetkazgan holat) va o'rganish tezligi (qisqa vaqtda o'zlashtirgan narsangiz). Boshqalarni kamsitmang, maqtanmang ham. Oxirida "birinchi oyda nimaga foyda keltira olaman" deb yakunlang.
+K: loyiha,tajriba,react; mas'uliyat,oxiriga,mustaqil; tez,o'rgan; foyda,hissa,birinchi oy
+
+@htmlcss
+Q: Flexbox va Grid'ni qachon tanlaysiz?
+A: Flexbox bir o'lchovli joylashuv uchun: menyu, tugmalar qatori, karta ichini tekislash — o'lcham mazmunga qarab taqsimlanadi. Grid ikki o'lchovli: qator va ustunlarni birga boshqaradi — sahifa maketi, galereya, dashboard. Ular birga ishlatiladi: tashqi maket grid, ichki elementlar flex. repeat(auto-fit, minmax()) media query'siz moslashuvchan kartalar beradi.
+C: .cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));\n  gap: 16px;\n}
+K: bir o'lchov,qator; ikki o'lchov,ustun; maket,layout; auto-fit,minmax; birga
+
+Q: Interfeys accessibility'sini ta'minlash uchun nimalar qilasiz?
+A: Semantik elementlar ishlataman (button, a, label, sarlavhalar tartibi). Hamma interaktiv narsa klaviaturada ishlashi va fokus ko'rinib turishi kerak. Rasmlarga mazmunli alt, ikonali tugmalarga aria-label beraman. Kontrast kamida 4.5:1. Xato xabarlarini input bilan bog'layman. ARIA faqat native element yetmaganda. Tekshirish: Tab bilan yurib chiqish, Lighthouse yoki axe, ekran o'quvchida sinash.
+K: semantik; klaviatura,fokus,focus,tab; alt,aria,label; kontrast; tekshir,axe,lighthouse,screen
+
+Q: Katta loyihada CSS tartibsiz bo'lib ketmasligi uchun nima qilasiz?
+A: Bitta yondashuvni kelishib olaman: BEM, CSS Modules yoki Tailwind. Rang, oraliq, shriftlarni o'zgaruvchi (token) qilaman. Selektorlarni past specificity'da va qisqa tutaman, id va !important'dan qochaman. Umumiy bazaviy uslublar alohida, komponent uslubi komponent yonida turadi. Takrorlanadigan UI'ni komponentga chiqaraman. Linter (Stylelint) va review izchillikni saqlaydi.
+K: bem,modules,tailwind; o'zgaruvchi,token,variable; specificity,important; komponent,qayta; lint,review
+
+Q: z-index nega ba'zan ishlamaydi?
+A: z-index faqat positioned yoki flex/grid elementlarida va o'z stacking context'i ichida ishlaydi. Ota elementda transform, opacity 1 dan kam, filter yoki positioned + z-index bo'lsa, yangi context ochiladi va ichidagi 9999 ham tashqaridagi qatlamdan yuqoriga chiqa olmaydi. Yechim: context yaratayotgan xossani topish, modal kabi narsalarni portal bilan body'ga chiqarish, z-index shkalasini tartibga solish.
+K: stacking,context,kontekst; position; transform,opacity,filter; ota; portal
+
+Q: Rasmlarni tez va to'g'ri ko'rsatish uchun nima qilasiz?
+A: Mos format (WebP yoki AVIF) va o'lchamda saqlayman, srcset va sizes bilan ekranga qarab turli fayl beraman. width va height yoki aspect-ratio yozib, sahifa sakrashining oldini olaman. Ekranda ko'rinmaydigan rasmlarga loading="lazy" qo'yaman, lekin birinchi ekrandagi asosiy rasmga emas — unga fetchpriority="high" foydali. Mazmunli alt matn ham unutilmaydi.
+C: <img src="a-800.webp" srcset="a-400.webp 400w, a-800.webp 800w"\n  sizes="(max-width: 600px) 100vw, 400px" width="400" height="300" alt="Ofis">
+K: webp,avif,format; srcset,sizes,o'lcham; width,height,aspect,sakra,cls; lazy; alt
+
+Q: rem, em, px va vw qachon ishlatiladi?
+A: px aniq, o'zgarmas o'lcham (chegara, mayda detallar). rem ildiz shriftiga nisbatan — foydalanuvchi brauzerda shriftni kattalashtirsa hammasi mutanosib o'sadi, matn va oraliqlar uchun yaxshi. em joriy element shriftiga nisbatan — tugma ichki bo'shlig'i matnga moslashsin desangiz. vw/vh ekran o'lchamiga nisbatan. clamp() bilan minimal va maksimal chegarali moslashuvchan shrift yasaladi.
+C: h1 { font-size: clamp(1.75rem, 4vw, 3rem); }
+K: rem,ildiz,root; em,joriy; px; vw,vh,viewport; clamp,moslash
+
+Q: Frontend dasturchi SEO uchun nima qila oladi?
+A: Har sahifaga mazmunli title va meta description, to'g'ri sarlavha ierarxiyasi, semantik teglar va ichki havolalar (a href). Rasmlarga alt, ijtimoiy tarmoqlar uchun Open Graph. Muhim kontent server render yoki statik HTML'da bo'lsa, robotlar ishonchli o'qiydi. Tezlik va mobil moslik ham reytingga ta'sir qiladi. sitemap.xml va robots.txt to'g'ri sozlanadi.
+K: title,description,meta; sarlavha,semantik; alt,og,open graph; ssr,statik,render; tezlik,mobil,sitemap
+
+@js
+Q: Closure nima? Qayerda ishlatgansiz?
+A: Closure — funksiyaning o'zi yaratilgan joydagi o'zgaruvchilarni, tashqi funksiya tugagandan keyin ham eslab qolishi. Masalan, hisoblagich, debounce, memoizatsiya va React'dagi handlerlar closure'ga tayanadi. Bu ma'lumotni yashirish (private holat) imkonini beradi. Ehtiyot bo'lish kerak: eski qiymatni ushlab qolgan "stale closure" yoki katta obyektni xotirada saqlab turish muammosi bo'lishi mumkin.
+C: function makeCounter() {\n  let count = 0;\n  return () => ++count;\n}\nconst next = makeCounter();\nnext(); // 1\nnext(); // 2
+K: eslab,saqla; tashqi,o'zgaruvchi,scope; hisoblagich,debounce,private,yashir; stale,xotira
+
+Q: this qiymati qanday aniqlanadi?
+A: this funksiya qanday chaqirilganiga bog'liq. Obyekt metodi sifatida chaqirilsa — nuqtadan oldingi obyekt. call, apply, bind bilan — siz bergan qiymat. new bilan — yangi obyekt. Oddiy chaqiriqda strict rejimda undefined. Arrow funksiyaning o'z this'i yo'q, yozilgan joydagi tashqi this'ni oladi. Shuning uchun metodni callback sifatida uzatsangiz this yo'qolishi mumkin — bind yoki arrow yordam beradi.
+K: chaqir; obyekt,nuqta; bind,call,apply; arrow,leksik; new,undefined
+
+Q: Event loop qanday ishlaydi?
+A: JavaScript bitta asosiy oqimda ishlaydi: avval call stack'dagi sinxron kod tugaydi. Asinxron natijalar navbatlarga tushadi: microtask (Promise then, await davomi, queueMicrotask) va macrotask (setTimeout, hodisalar). Stack bo'shagach barcha microtask'lar tugatiladi, keyin brauzer chizishi mumkin va bitta macrotask olinadi. Shuning uchun Promise setTimeout(0) dan oldin ishlaydi.
+C: console.log(1);\nsetTimeout(() => console.log(4), 0);\nPromise.resolve().then(() => console.log(3));\nconsole.log(2);
+K: bitta oqim,single thread,stack; microtask,promise; macrotask,settimeout,timer; navbat,queue; sinxron,avval
+
+Q: Promise.all, allSettled va race farqi?
+A: Promise.all hamma muvaffaqiyatli bo'lsa natijalar massivini beradi, bittasi rad etilsa darhol xato. allSettled hech qachon rad etilmaydi — har biri uchun status va qiymat yoki sabab. race birinchi tugaganini (xato ham) qaytaradi, any esa birinchi muvaffaqiyatlisini. Mustaqil so'rovlarni ketma-ket await qilmasdan all bilan parallel boshlash vaqtni tejaydi.
+C: const [user, posts] = await Promise.all([getUser(), getPosts()]);
+K: all,bittasi,rad; allsettled,har biri,status; race,birinchi; parallel,vaqt
+
+Q: Prototip va prototip zanjiri nima?
+A: Har obyektning yashirin prototipi bor. Xossa obyektning o'zida topilmasa, JavaScript prototipdan, undan keyin uning prototipidan qidiradi — zanjir null bilan tugaydi. Massiv metodlari Array.prototype'da, shuning uchun har massiv map'ni "meros" oladi. class sintaksisi shu mexanizmning qulay ko'rinishi. Object.create bilan prototipni tanlab obyekt yaratish mumkin.
+K: prototip,prototype; zanjir,qidir; meros,inherit; class; array.prototype,metod,null
+
+Q: Shallow va deep copy farqi? Nega muhim?
+A: Shallow copy (spread, Object.assign) faqat birinchi darajani nusxalaydi, ichki obyektlar umumiy havola bo'lib qoladi — bittasini o'zgartirsangiz asl ma'lumot ham o'zgaradi. Deep copy hamma darajani alohida qiladi, buning uchun structuredClone bor. React state'ida chuqur maydonni yangilashda yo'l bo'ylab har bir darajani nusxalash kerak, aks holda o'zgarish sezilmaydi yoki eski holat buziladi.
+C: const next = {\n  ...user,\n  address: { ...user.address, city: "Samarqand" }\n};
+K: shallow,yuzaki,birinchi daraja; deep,chuqur,structuredclone; havola,reference; spread; state,react
+
+Q: Debounce va throttle nima? Qachon ishlatasiz?
+A: Debounce — hodisalar to'xtagach ma'lum pauzadan keyin funksiyani bir marta ishlatadi: qidiruv inputi, oyna o'lchami o'zgarishi. Throttle — hodisalar davom etsa ham belgilangan oraliqda ko'pi bilan bir marta ishlatadi: scroll, sichqoncha harakati. Ikkalasi closure va setTimeout bilan yoziladi. React'da funksiyani har render'da qayta yaratmaslik uchun ref yoki custom hook kerak.
+C: function debounce(fn, ms) {\n  let id;\n  return (...args) => {\n    clearTimeout(id);\n    id = setTimeout(() => fn(...args), ms);\n  };\n}
+K: pauza,to'xta,kutib; oraliq,throttle; qidiruv,input,scroll; settimeout,closure,cleartimeout
+
+Q: Event delegation nima va qachon foydali?
+A: Ko'p bolalarga alohida listener o'rniga ota elementga bitta listener qo'yiladi va event.target (yoki closest) orqali qaysi bolada hodisa bo'lgani aniqlanadi. Bubbling tufayli ishlaydi. Foydasi: xotira kam, keyinroq qo'shilgan elementlar ham avtomatik ishlaydi. React hodisalarni o'zi ildizda boshqaradi, lekin oddiy JavaScript'da bu usul juda kerak.
+K: ota,bitta listener; target,closest; bubbling; dinamik,keyin qo'shil,xotira
+
+Q: Hoisting va temporal dead zone nima?
+A: Hoisting — e'lonlar kod bajarilishidan oldin scope boshida ro'yxatga olinishi. Function declaration to'liq tayyor bo'ladi, var undefined qiymat bilan, let, const va class esa ro'yxatga olinadi-yu, e'lon qatoriga yetguncha ishlatib bo'lmaydi — bu temporal dead zone, murojaat ReferenceError beradi. Shu sababli o'zgaruvchini ishlatishdan oldin e'lon qilish yaxshi odat.
+K: ko'tari,hoisting; var,undefined; let,const; tdz,temporal,referenceerror; funksiya,declaration
+
+Q: fetch bilan xatolarni to'g'ri boshqarish qanday?
+A: fetch faqat tarmoq xatosi yoki bekor qilinganda rad etiladi, 404 va 500 ham "muvaffaqiyatli" javob — response.ok ni tekshirish kerak. JSON parse ham xato berishi mumkin. try/catch ichida yozaman, foydalanuvchiga tushunarli xabar va qayta urinish beraman. So'rov uzoq cho'zilsa AbortSignal.timeout, komponent yopilsa AbortController bilan bekor qilaman. Takroriy mantiqni bitta api funksiyasiga chiqaraman.
+C: async function api(url, options) {\n  const res = await fetch(url, options);\n  if (!res.ok) throw new Error("HTTP " + res.status);\n  return res.json();\n}
+K: ok,status; try,catch; abort,timeout,bekor; xabar,qayta urin; tarmoq,network
+
+@react
+Q: Komponent qachon qayta render bo'ladi?
+A: O'z state'i o'zgarganda, ota komponent render bo'lganda va u o'qiyotgan context o'zgarganda. Props o'zgarishi ota render'i bilan keladi. Ref o'zgarishi render chaqirmaydi. Render DOM'ni to'liq qayta yozish degani emas: React yangi natijani oldingisi bilan solishtirib, faqat farqni yozadi. Ortiqcha render muammo bo'lsa, avval state'ni pastroqqa ko'chirish, keyin memo haqida o'ylayman.
+K: state; ota,parent; context; ref,render qilmaydi; solishtir,farq,dom
+
+Q: useEffect'ning dependency massivi va cleanup'i qanday ishlaydi?
+A: Effect ichida ishlatilgan har bir reaktiv qiymat (props, state, komponentdagi funksiya) dependency'da bo'lishi kerak — aks holda eski qiymat qoladi. Qiymatlar Object.is bilan solishtiriladi, shuning uchun har render'da yangi obyekt effectni qayta ishga tushiradi. Cleanup keyingi effectdan oldin va unmount'da chaqiriladi: taymer, obuna, so'rovni tozalaydi. Dev rejimida StrictMode buni ataylab ikki marta sinaydi.
+C: useEffect(() => {\n  const ctrl = new AbortController();\n  fetch(`/api/users/${id}`, { signal: ctrl.signal })\n    .then(r => r.json()).then(setUser)\n    .catch(() => {});\n  return () => ctrl.abort();\n}, [id]);
+K: dependency; eski,stale; object.is,obyekt,referens; cleanup,tozala; abort,unmount,strict
+
+Q: Nega ro'yxatda indeksni key qilish xavfli bo'lishi mumkin?
+A: key elementning identifikatori. Indeks esa o'rinni bildiradi: ro'yxat boshiga element qo'shilsa yoki tartiblansa, barcha indekslar siljiydi va React eski state'ni (input matni, checkbox, animatsiya) boshqa elementga biriktiradi. Ma'lumotdagi barqaror id ishlatiladi. Faqat ro'yxat hech qachon o'zgarmasa va elementlarda ichki holat bo'lmasa indeks zararsiz.
+K: identifikator,tani; siljiydi,tartib,o'chir,qo'sh; state,input,aralash; id,barqaror
+
+Q: useMemo, useCallback va React.memo qachon kerak?
+A: React.memo props o'zgarmagan bo'lsa bolani render qilmaydi. useMemo og'ir hisob natijasini, useCallback funksiya havolasini saqlaydi — memo qilingan bolaga funksiya yoki obyekt uzatishda kerak bo'ladi. Hamma joyga qo'yish foydasiz: kod murakkablashadi va o'zining xarajati bor. Avval Profiler bilan o'lchang. React Compiler ishlatilgan loyihada ko'p holatda qo'lda yozish shart emas.
+K: memo,props; usememo,hisob; usecallback,funksiya,havola; o'lcha,profiler; ortiqcha,compiler
+
+Q: Context nima va qachon ishlatasiz?
+A: Context ma'lumotni oraliq komponentlardan props bilan o'tkazmasdan pastdagi istalgan komponentga yetkazadi: mavzu, til, joriy foydalanuvchi. createContext, provider va useContext ishlatiladi. Value o'zgarsa barcha iste'molchilar render bo'ladi, shuning uchun tez-tez o'zgaradigan katta ma'lumot uchun mos emas — contextni bo'lish yoki store kutubxonasi yaxshiroq. Avval kompozitsiya (children) bilan hal bo'lishini ham tekshiraman.
+K: prop drilling,uzat; provider,usecontext; mavzu,til,user; render,bo'l,store
+
+Q: Custom hook nima? Misol keltiring.
+A: Custom hook — bir nechta komponentda takrorlanadigan state va effect mantiqini "use" bilan boshlanuvchi funksiyaga chiqarish. Har chaqiruvchi o'z alohida state'ini oladi. Misollar: useFetch, useLocalStorage, useDebounce, useMediaQuery. Foydasi: komponent soddalashadi, mantiq bir joyda test qilinadi. Hook qoidalari unga ham tegishli — faqat yuqori darajada chaqiriladi.
+C: function useLocalStorage(key, initial) {\n  const [value, setValue] = useState(() =>\n    JSON.parse(localStorage.getItem(key)) ?? initial);\n  useEffect(() => {\n    localStorage.setItem(key, JSON.stringify(value));\n  }, [key, value]);\n  return [value, setValue];\n}
+K: use; takror,mantiq,logic; alohida state; usefetch,uselocalstorage,usedebounce,misol
+
+Q: Controlled va uncontrolled komponent farqi, qaysi birini tanlaysiz?
+A: Controlled'da qiymat state'da — har o'zgarish React orqali o'tadi, darhol tekshirish va bog'liq UI oson. Uncontrolled'da qiymat DOM'da, kerak paytda ref yoki FormData bilan o'qiladi — katta formalarda render kam. React Hook Form asosan uncontrolled yondashuvga tayanadi. Oddiy formada controlled tushunarli, katta yoki tezlik muhim formada uncontrolled yoki forma kutubxonasi.
+K: state,value; dom,ref,formdata; render,tezlik; hook form,kutubxona
+
+Q: React Router'da sahifalar va himoyalangan route qanday qilinadi?
+A: Marshrutlar komponentlarga bog'lanadi, o'tish Link yoki useNavigate bilan sahifani yangilamasdan bo'ladi, dinamik qism useParams bilan o'qiladi. Himoyalangan route uchun o'rovchi komponent foydalanuvchini tekshiradi: yo'q bo'lsa login sahifasiga yo'naltiradi, tekshiruv davom etsa spinner ko'rsatadi. Bu faqat UI qulayligi — ma'lumotga ruxsatni server ham tekshirishi shart.
+K: link,usenavigate,useparams; himoya,protected,login; yo'naltir,redirect; server,ruxsat
+
+Q: State'ni qayerda saqlashni qanday hal qilasiz?
+A: Eng yaqin joydan boshlayman: faqat bitta komponentga kerak bo'lsa — lokal state. Bir nechtasiga kerak bo'lsa — umumiy otaga ko'taraman. Butun ilovaga kam o'zgaradigan qiymat — context. Serverdan kelgan ma'lumot — TanStack Query kabi kutubxona (kesh, qayta yuklash). Murakkab global klient holati — Zustand yoki Redux Toolkit. Filtr va sahifa raqami — URL'da. Hisoblab olinadigan qiymatni state qilmayman.
+K: lokal; ko'tar,ota; context; server,query,kesh; zustand,redux; url,hisobla
+
+@case
+Q: Qidiruvda yozilayotganda takliflar chiqadigan (autocomplete) komponent yasang. Rejangiz?
+A: Input controlled bo'ladi; qiymatni 300 ms debounce qilaman. 2 harfdan qisqa bo'lsa so'rov yubormayman. Har yangi so'rovda eskisini AbortController bilan bekor qilaman, natijalarni keshlashim mumkin. Holatlar: yuklanmoqda, bo'sh natija, xato. Klaviatura: yuqori/pastga, Enter, Escape, fokus yo'qolsa yopish. Accessibility uchun combobox roli va aria atributlari. Mobil klaviatura ro'yxatni yopib qo'ymasligini tekshiraman.
+K: debounce; abort,bekor,race; loading,bo'sh,xato; klaviatura,enter,escape; aria,accessibility
+
+Q: Uzun mahsulotlar ro'yxatida infinite scroll qanday qilasiz?
+A: Serverdan sahifalab (imkon bo'lsa cursor bilan) olaman. Ro'yxat oxiriga ko'rinmas element qo'yib, IntersectionObserver bilan kuzataman va keyingi sahifani so'rayman. Bir vaqtda ikki marta so'ramaslik uchun yuklanish holatini tekshiraman, tugaganini belgilayman, xatoda qayta urinish tugmasi. Juda ko'p element bo'lsa virtualizatsiya. Orqaga qaytganda joyni saqlash va "Yana yuklash" muqobili ham o'ylanadi.
+K: sahifa,page,cursor; intersectionobserver,kuzat; yuklan,takror,tugadi; virtualiz; xato,orqaga
+
+Q: Login va foydalanuvchi sessiyasini frontendda qanday tashkil qilasiz?
+A: Forma validatsiyasi va yuborish holati. Token qayerda saqlanishini backend bilan kelishaman: eng xavfsizi HttpOnly, Secure cookie, chunki JavaScript uni o'qiy olmaydi. Foydalanuvchi ma'lumoti context yoki query keshida turadi. 401 kelsa bir joyda (interceptor) ushlab, tokenni yangilayman yoki login'ga yo'naltiraman. Chiqishda keshni tozalayman. Parolni hech qayerda saqlamayman.
+K: validatsiya,forma; httponly,cookie,token; context,kesh; 401,refresh,yo'naltir; logout,tozala
+
+Q: Foydalanuvchilar sahifa sekin ochilayotganidan shikoyat qilmoqda. Qanday yondashasiz?
+A: Avval o'lchayman: Lighthouse va Network paneli, Core Web Vitals. Eng katta sababni topaman: katta JavaScript bundle, og'ir rasmlar, sekin API, render-blocking resurs. Yechimlar: sahifa bo'yicha code splitting, rasmni siqish va lazy load, keraksiz kutubxonani olib tashlash, keshlash, so'rovlarni parallel qilish. Har o'zgarishdan keyin qayta o'lchab, natijani taqqoslayman.
+K: o'lcha,lighthouse,network; bundle,javascript; rasm,lazy; split,kesh; parallel,api
+
+Q: API 500 qaytarsa yoki internet uzilsa, interfeys nima qilishi kerak?
+A: Foydalanuvchiga tushunarli, aybsiz xabar va "Qayta urinish" tugmasi; kiritgan ma'lumoti yo'qolmasin. Qisman ishlaydigan joylar ishlayversin — xato faqat o'sha blokda ko'rsatilsin. Texnik tafsilotni konsolga yoki monitoringga yuboraman. Offline holatini aniqlab ko'rsatish mumkin. GET so'rovlarini cheklangan marta avtomatik takrorlash mumkin, lekin to'lov kabi amallarni ehtiyotsiz takrorlamayman.
+K: xabar,tushunarli; qayta urin,retry; yo'qolmasin,saqla; log,monitoring,sentry; offline,takror,ehtiyot
+
+Q: Ko'p maydonli ro'yxatdan o'tish formasini qanday yozasiz?
+A: Forma kutubxonasi (React Hook Form) va sxema validatsiyasi (Zod) ishlataman. Xato har maydon yonida, aniq matn bilan va aria orqali bog'langan. Tekshiruv foydalanuvchi maydondan chiqqanda yoki yuborganda, har harfda bezovta qilmay. Yuborilayotganda tugma o'chadi, server xatosi tegishli maydonga qaytariladi. Uzun formani qadamlarga bo'lish va qoralamani saqlash ham mumkin. Server baribir hammasini tekshiradi.
+K: kutubxona,hook form,zod,sxema; xato,maydon,xabar; yuborish,disabled,pending; qadam,saqla; server

@@ -1,0 +1,28 @@
+@case
+Q: Ijtimoiy tarmoq lentasi (news feed) frontendini loyihalang.
+A: Avval talablar: qurilmalar, post turlari, real vaqt, offline, ko'lam. Ma'lumot: cursor bo'yicha sahifalash, normalizatsiyalangan kesh. UI: virtualizatsiya, rasm va videoni lazy yuklash, o'lchamni oldindan ajratish. Yangi postlar ro'yxatni sakratmasdan "N ta yangi" tugmasi bilan. Layk optimistic, xatoda qaytariladi. Skeleton, bo'sh va xato holatlari, accessibility, orqaga qaytganda scroll joyi, metrikalar. Har qarorning trade-off'ini aytaman.
+K: talab,aniqla; cursor,pagination,kesh; virtualiz,lazy; optimistic,real vaqt; scroll,holat,accessibility,metrika
+
+Q: Millionlab foydalanuvchi uchun qidiruv takliflari komponentini loyihalang.
+A: Klientda debounce, eskirgan javoblarni bekor qilish yoki e'tiborsiz qoldirish, natijalarni LRU keshlash, minimal belgilar soni. Server tomon bilan kelishuv: CDN'da keshlanadigan GET, rate limit, javob vaqti budgeti. UX: klaviatura, ARIA combobox, ajratib ko'rsatilgan moslik, so'nggi qidiruvlar, mobil. Komponent API'si ma'lumot manbasidan mustaqil bo'lsin. Kuzatuv: kechikish, bo'sh natija ulushi, tanlash darajasi.
+K: debounce,abort,race; kesh,cdn,lru; aria,klaviatura; api,qayta ishlat; metrika,kechikish,rate limit
+
+Q: Bir hujjatni bir vaqtda bir nechta kishi tahrirlaydigan muharrir qanday ishlaydi?
+A: WebSocket orqali o'zgarishlar operatsiya sifatida yuboriladi. Konfliktlarni hal qilish uchun CRDT (masalan Yjs) yoki OT ishlatiladi — o'zim yozishdan ko'ra tayyor yechimni afzal ko'raman. Lokal o'zgarish darhol ko'rinadi, offline navbat qayta ulanganda birlashadi. Presence (kursorlar) alohida, saqlanmaydigan kanal. Server ruxsatni tekshiradi, snapshot va tarixni saqlaydi. Katta hujjatda performance va undo xatti-harakatini ham o'ylayman.
+K: websocket,operatsiya; crdt,ot,konflikt; offline,optimistic; presence,kursor; ruxsat,saqla,tarix
+
+Q: Katta e-commerce mahsulot sahifasi: tez va SEO'ga mos bo'lishi kerak.
+A: Mahsulot ma'lumotini statik yoki server render qilib CDN'da keshlayman, narx va qoldiq kabi o'zgaruvchan qismni alohida yangilayman. Structured data, meta va canonical. Asosiy rasm uchun to'g'ri format, o'lcham va yuqori prioritet. Interaktiv klient kodi minimal, sharh va tavsiyalar keyin streaming yoki lazy. Savatga qo'shish optimistic, lekin narx serverda tekshiriladi. A/B test sakrashsiz, performance budget CI'da.
+K: ssr,ssg,cdn,kesh; seo,structured,meta; rasm,lcp; streaming,lazy,javascript kam; server tekshir,budget
+
+Q: Internet yomon joyda ishlaydigan offline-first ilova loyihalang.
+A: Avval qaysi amallar offline kerakligini aniqlayman. Ilova qobig'i service worker bilan keshlanadi, ma'lumot IndexedDB'da. O'zgarishlar lokal yoziladi va navbatga (outbox) qo'yiladi, aloqa tiklanganda yuboriladi; so'rovlar idempotent id bilan takrorlanishga chidamli. Konflikt qoidasi biznes bilan kelishiladi. Foydalanuvchi sinxron holatini ko'radi. Background Sync hamma brauzerda yo'q, shuning uchun ochilganda ham yuboraman. Kesh versiyalash va migratsiyani unutmayman.
+K: service worker; indexeddb; navbat,outbox,sinxron; konflikt,idempotent; holat,ui,versiya
+
+Q: Har bir foydalanuvchi roliga qarab interfeys o'zgaradigan admin panelni loyihalang.
+A: Ruxsatlarni rol nomi emas, aniq huquqlar (masalan "invoice:approve") sifatida modellashtiraman va serverdan olaman. Frontendda bitta can() qatlami: marshrut, menyu va tugmalar undan foydalanadi, if'lar tarqalib ketmaydi. Bu faqat UX — har so'rovni server tekshiradi. 403 holati, ruxsat o'zgarganda keshni yangilash, audit log, maxfiy ma'lumot umuman yuborilmasligi va rollar bo'yicha testlar.
+K: huquq,permission; yagona qatlam,can; server tekshir; 403,kesh; audit,test,maxfiy
+
+Q: Ishlab turgan katta ilovani yangi stack'ka ko'chirish rejasini tuzing.
+A: Avval sabab va o'lchanadigan maqsad. To'liq qayta yozish o'rniga strangler yondashuvi: marshrut yoki xususiyat bo'yicha yangisi eskisining yonida ishlaydi. Umumiy autentifikatsiya, dizayn va API qatlami. Xatti-harakatni E2E testlar bilan qotiraman. Bosqichlar, egalar, feature flag bilan foiz bo'yicha o'tkazish va rollback. Eski va yangi metrikalarni solishtiraman. Eski kodni o'chirish muddati rejaning o'zida bo'ladi.
+K: maqsad,sabab,o'lcha; strangler,bosqich,yonma-yon; test; flag,rollback; metrika,eski kodni o'chir

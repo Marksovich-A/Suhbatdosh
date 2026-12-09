@@ -1,0 +1,68 @@
+@js
+Q: V8 kodni qanday optimallashtiradi va bu sizga qachon muhim?
+A: V8 avval kodni interpretatorda bajaradi, tez-tez ishlaydigan qismlarni JIT bilan mashina kodiga kompilyatsiya qiladi. Obyektlarning shakli (hidden class) va inline cache xossaga murojaatni tezlashtiradi; shakl yoki tur kutilmaganda o'zgarsa deoptimizatsiya bo'ladi. Amalda: obyektlarni bir xil tartibda yarating, issiq sikllarda turlarni aralashtirmang. Ammo avval profil — aksar frontend muammolari DOM, render va tarmoqda bo'ladi.
+K: interpretator,jit,kompilyats; hidden class,shape; inline cache,deopt; profil,o'lcha
+
+Q: Garbage collector qanday ishlaydi? WeakMap va WeakRef qachon kerak?
+A: Ildizlardan yetib bo'lmaydigan obyektlar o'chiriladi. V8 avlodlarga bo'ladi: yosh obyektlar tez-tez va arzon tozalanadi, uzoq yashaganlari eski avlodda mark-sweep-compact bilan. WeakMap kalitga kuchli havola tutmaydi — DOM element yoki obyektga bog'liq meta-ma'lumot va kesh uchun qulay. WeakRef va FinalizationRegistry qachon ishlashi kafolatlanmagan, ularga biznes mantiqni bog'lamayman.
+K: ildiz,yetib,reachab; avlod,generation,mark; weakmap,havola; weakref,kafolat; kesh,leak
+
+Q: Web Worker'ni qachon ishlatasiz va qanday cheklovlari bor?
+A: CPU'ga og'ir ishlar uchun: katta fayl parse qilish, shifrlash, rasm qayta ishlash, qidiruv indeksi. Worker'da DOM yo'q, aloqa postMessage orqali, ma'lumot nusxalanadi (structured clone) — katta buffer'ni transfer qilish arzonroq. SharedArrayBuffer cross-origin izolyatsiyani talab qiladi. Nusxalash xarajati foydadan katta bo'lmasligini o'lchayman. Service Worker boshqa vazifa: tarmoq proksisi va offline kesh.
+K: og'ir,cpu; dom yo'q; postmessage,clone,transfer; sharedarraybuffer,izolyats; service worker,farq
+
+Q: Conditional types va infer'ni tushuntiring.
+A: Conditional type tur darajasidagi shart: T extends U ? X : Y. infer shart ichida turning bir qismini ajratib oladi — Promise ichidagi qiymat, funksiya qaytaradigan tur, massiv elementi. T union bo'lsa, shart har a'zoga alohida qo'llanadi (distributivlik); buni to'xtatish uchun [T] qavsga olinadi. Kutubxona turlarida juda kuchli, ammo ilova kodida o'qilishi va kompilyatsiya tezligi uchun me'yorida ishlataman.
+C: type ElementOf<T> = T extends (infer U)[] ? U : never;\ntype A = ElementOf<string[]>; // string
+K: extends,shart; infer,ajrat; distributiv,union; returntype,promise,massiv; o'qilish,me'yor
+
+Q: Turlar bilan domen xatolarining oldini qanday olasiz?
+A: strict rejim bazaviy talab. Imkonsiz holatlarni ifodalab bo'lmaydigan qilaman: discriminated union va exhaustive tekshiruv. Bir xil primitivni chalkashtirmaslik uchun branded type (UserId va OrderId). Tashqi ma'lumotni chegarada sxema bilan tekshirib, ichkarida ishonchli tur bilan ishlayman. as va any'ni review'da asoslashni talab qilaman. Turlar testlarni almashtirmaydi, lekin butun bir xato sinfini yo'qotadi.
+C: type UserId = string & { readonly __brand: "UserId" };
+K: strict; discriminated,union,exhaustive; brand; zod,sxema,chegara; as,any
+
+Q: Frontend va backend o'rtasidagi API shartnomasini qanday boshqarasiz?
+A: Bitta haqiqat manbai bo'lsin: OpenAPI yoki GraphQL sxemasidan tur va klientni avtomatik generatsiya qilaman, TypeScript monorepoda tRPC ham variant. O'zgarishlar orqaga mos bo'lishi kerak: maydon qo'shiladi, eskisi darhol o'chirilmaydi, chunki eski klientlar ochiq turadi. CI'da sxema o'zgarishini tekshiraman. Xato formati, sahifalash va versiyalash qoidalarini oldindan kelishamiz, mock server bilan parallel ishlaymiz.
+K: openapi,graphql,trpc,sxema; generatsiya,tur; orqaga mos,backward; ci,tekshir; xato format,versiya,mock
+
+Q: Katta TypeScript loyihasida tur tekshiruvi sekinlashsa nima qilasiz?
+A: Avval o'lchayman: tsc --extendedDiagnostics va trace bilan qaysi fayl yoki tur qimmatligini topaman. Yechimlar: project references va incremental build, skipLibCheck, juda katta union va chuqur rekursiv turlarni soddalashtirish, eksport qilinadigan funksiyalarga aniq qaytish turi, include doirasini toraytirish. Transpilyatsiyani esbuild/SWC'ga berib, tur tekshiruvini alohida parallel bosqich qilaman.
+K: o'lcha,diagnostics,trace; references,incremental; skiplibcheck; sodda,union,qaytish turi; esbuild,swc,alohida
+
+@react
+Q: Fiber nima va u nimaga imkon berdi?
+A: Fiber — React'ning ichki ish birligi: har komponent nusxasi uchun state, props va ota, bola, qo'shni havolalari bo'lgan tugun. Rekursiya o'rniga shu tuzilma bo'ylab yurish renderni bo'laklash, to'xtatish, davom ettirish va ustuvorlik (lanes) berishga imkon beradi. React joriy va tayyorlanayotgan ikki daraxtni yuritadi, commit paytida almashtiradi. Concurrent rendering, Suspense va transition shunga tayanadi.
+K: ish birligi,tugun; to'xtat,davom,bo'lak; ustuvor,lanes,priority; ikki daraxt,work in progress; suspense,transition,concurrent
+
+Q: Concurrent rendering'da "tearing" nima va useSyncExternalStore nega kerak?
+A: Render to'xtatib turiladigan bo'lgani uchun, tashqi (React'dan tashqaridagi) store o'rtada o'zgarsa, UI'ning bir qismi eski, bir qismi yangi qiymatni ko'rsatishi mumkin — bu tearing. useSyncExternalStore obuna va snapshot funksiyasini oladi, React izchillikni kafolatlaydi. getSnapshot o'zgarmagan holatda ayni o'sha qiymatni qaytarishi shart, aks holda cheksiz render. Store kutubxonalari va brauzer API'lari uchun ishlatiladi.
+C: const online = useSyncExternalStore(\n  subscribe,\n  () => navigator.onLine,\n  () => true\n);
+K: tearing,eski,yangi,izchil; tashqi store; subscribe,snapshot; bir xil qiymat,cheksiz
+
+Q: React Server Components nima beradi va chegaralari qanday?
+A: Server komponent faqat serverda ishlaydi: ma'lumotni bevosita o'qiydi, kodi va kutubxonalari klient bundle'iga tushmaydi. Unda state, effect va hodisa yo'q. 'use client' klient chegarasini belgilaydi; chegaradan faqat serializatsiya qilinadigan props o'tadi. 'use server' funksiyalari aslida ochiq endpoint — kirishni va ruxsatni tekshirish shart. RSC SSR bilan bir narsa emas, framework qo'llab-quvvatlashi kerak.
+K: serverda,bundle; state,effect yo'q; use client,chegara,serializ; use server,tekshir,xavfsiz; ssr,farq
+
+Q: React Compiler nimani o'zgartiradi?
+A: Compiler build paytida kodni tahlil qilib, komponent va qiymatlarni avtomatik memoizatsiya qiladi, shuning uchun qo'lda useMemo, useCallback va memo yozish ancha kamayadi. Buning sharti — React qoidalari: toza render, mutatsiyasiz props va state, hooklar tartibi. Lint qoidalari buzilishlarni topadi. Bosqichma-bosqich yoqib, test va profil bilan tekshiraman. U sekin algoritm yoki ortiqcha so'rovni tuzatmaydi.
+K: avtomatik,memo,build; usememo,usecallback; qoida,pure,toza,mutatsiya; bosqich,lint; algoritm,tuzatmaydi
+
+Q: Bir necha jamoa uchun dizayn tizimini qanday arxitektura qilasiz?
+A: Qatlamlar: tokenlar (rang, oraliq, tipografiya), accessibility'si to'liq asosiy primitivlar, keyin murakkab komponentlar. API kompozitsiyaga tayanadi, o'nlab boolean props emas. Semver, o'zgarishlar jurnali, migratsiya codemod'lari, jonli hujjat va vizual testlar. Eng muhimi jarayon: egasi bor, hissa qo'shish tartibi aniq, foydalanish darajasi o'lchanadi. Aks holda jamoalar nusxa ko'chirib ketadi.
+K: token; primitiv,accessibility,kompozitsiya; semver,hujjat,codemod; vizual test; egasi,hissa,qabul
+
+Q: Monorepo va ko'p repo'ni qanday solishtirasiz?
+A: Monorepo umumiy kodni ulashish, bitta o'zgarishda hammasini yangilash va yagona vositalarni osonlashtiradi. Narxi: CI va vositalar murakkablashadi — faqat ta'sirlangan paketlarni qurish va masofaviy kesh (Turborepo, Nx), paketlar orasidagi chegara qoidalari va egalik (CODEOWNERS) kerak. Ko'p repo mustaqillik beradi, lekin versiya tarqoqligi va takrorlash ortadi. Tanlov jamoa tuzilishiga bog'liq.
+K: umumiy kod,ulash; ci,kesh,affected; turborepo,nx,pnpm; chegara,egalik; mustaqil,versiya
+
+Q: Micro-frontend qachon o'zini oqlaydi?
+A: Asosiy sabab tashkiliy: bir nechta jamoa bir mahsulotni mustaqil relizlar bilan olib borishi kerak va modulli monolit buni ta'minlay olmayapti. Narxi katta: takroriy bog'liqliklar va hajm, izchil UX, umumiy state va marshrut, versiya mosligi, testlash va kuzatuv murakkabligi. Kichik jamoa uchun tavsiya qilmayman. Avval modul chegaralari aniq monolitni sinayman; kerak bo'lsa domen bo'yicha ajrataman.
+K: jamoa,mustaqil,reliz,tashkiliy; hajm,takror,performance; izchil,ux,versiya; modulli monolit,avval; domen,chegara
+
+Q: Katta React ilovasida state va papka arxitekturasi?
+A: State turini ajrataman: server kesh (query kutubxonasi), URL, forma, lokal UI va ozgina global klient holati. Kod texnik turga emas, xususiyat (feature/domain) bo'yicha guruhlanadi; har modul tashqariga aniq ommaviy API beradi. Bog'liqlik yo'nalishi bir tomonlama va lint qoidasi bilan majburlanadi. Umumiy qatlam kichik qoladi. Erta abstraksiyadan qochib, takror uch joyda ko'ringanda umumlashtiraman.
+K: server,url,forma,lokal; feature,domain; ommaviy api,chegara; lint,bog'liqlik; abstraksiya,erta
+
+Q: CI/CD va release strategiyasini qanday qurasiz?
+A: Har PR'da tez tekshiruvlar parallel: lint, tur, unit va komponent testlar, build; keyin preview muhiti va muhim E2E. Asosiy branch doim chiqarishga tayyor, kichik PR'lar. Release feature flag bilan koddan ajratiladi, bosqichma-bosqich foiz oshiriladi, metrikalar yomonlashsa o'chiriladi yoki oldingi artefaktga qaytiladi. Eski flaglarni tozalash ham jarayonning qismi. Pipeline vaqtini kuzatib, keshlab turaman.
+K: lint,test,build,parallel; preview,e2e; feature flag,bosqich,canary; rollback; tozala,tez

@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-artifact
+.env
+.env.*
+!.env.example
+.vercel
+__pycache__
+*.log
+.DS_Store

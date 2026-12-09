@@ -1,0 +1,56 @@
+{
+ "junior": {
+  "tests": 216,
+  "topics": {
+   "HTML": 45,
+   "CSS": 50,
+   "JavaScript": 71,
+   "Git": 15,
+   "Web asoslari": 15,
+   "React": 20
+  },
+  "learn": 39
+ },
+ "strong": {
+  "tests": 213,
+  "topics": {
+   "HTML va Accessibility": 19,
+   "CSS": 30,
+   "Git": 10,
+   "HTTP va brauzer": 20,
+   "JavaScript": 63,
+   "React": 55,
+   "TypeScript asoslari": 16
+  },
+  "learn": 39
+ },
+ "middle": {
+  "tests": 225,
+  "topics": {
+   "JavaScript (chuqur)": 48,
+   "TypeScript": 34,
+   "React (chuqur)": 45,
+   "State va ma'lumot olish": 22,
+   "Brauzer va performance": 22,
+   "Testlash": 16,
+   "Xavfsizlik": 16,
+   "CSS arxitekturasi": 10,
+   "Vositalar va build": 12
+  },
+  "learn": 40
+ },
+ "senior": {
+  "tests": 215,
+  "topics": {
+   "Arxitektura": 36,
+   "React internals va RSC": 33,
+   "Performance": 32,
+   "Xavfsizlik (senior)": 22,
+   "TypeScript (chuqur)": 25,
+   "Testlash va CI/CD": 22,
+   "JavaScript engine va runtime": 22,
+   "Jamoa va jarayon": 23
+  },
+  "learn": 39
+ }
+}

@@ -1,0 +1,69 @@
+!goal: Xususiyatni boshidan oxirigacha (talab, arxitektura, kod, test, release) mustaqil olib borish, performance, TypeScript, testlash va xavfsizlikni tushunib qo'llash hamda juniorlarga foydali review berish.
+!stages: HR suhbati: tajriba, mas'uliyat va kutishlar | Texnik suhbat: JavaScript, TypeScript, React ichki ishlashi (60–90 daqiqa) | Amaliy bosqich: jonli kod, kichik arxitektura masalasi yoki code review | Jamoa yetakchisi bilan suhbat va taklif
+!prep: Oxirgi eng muhim 3 ta ishingizni raqam va natija bilan tayyorlang | Profiler va Lighthouse bilan qilgan real optimizatsiya misolini yig'ing | "Nega shu yechim, qanday muqobillar bor edi?" savoliga tayyor turing | TypeScript generics va utility turlarini qo'lda yozib mashq qiling | XSS, CSRF, keshlash va testlash piramidasini takrorlang
+!mistakes: O'z hissangizni "biz qildik" ortida noaniq qoldirish | Bitta yechimni yagona to'g'ri deb aytib, trade-off'larni aytmaslik | O'lchamasdan optimizatsiya qilganini aytish | Testlarni "vaqt qolsa" yoziladigan ish deb ko'rsatish | Bilmagan narsani to'qib aytish
+
+@hr
+Q: O'zingiz boshidan oxirigacha olib borgan xususiyat haqida gapiring.
+A: Biznes maqsaddan boshlang: kimga va nima uchun kerak edi. Keyin sizning rolingiz: talabni aniqlashtirish, komponent va ma'lumot oqimini loyihalash, backend bilan API shartnomasini kelishish, test yozish, release va kuzatuv. Bir-ikkita qiyin qaror va nega shunday tanlaganingizni ayting. Oxirida o'lchanadigan natija: qo'llab-quvvatlashga murojaat kamaydi, sahifa tezlashdi, konversiya oshdi. Keyingi safar nimani boshqacha qilishingizni qo'shish yetuklikni ko'rsatadi.
+K: maqsad,biznes,foydalanuvchi; loyihala,arxitektura,api; test,release,kuzat; natija,raqam,tezlash,oshdi
+
+Q: Code review'ni qanday qilasiz?
+A: Avval vazifa va PR tavsifini o'qiyman. Muhimlik tartibida qarayman: to'g'ri ishlashi va chekka holatlar, xavfsizlik, arxitekturaga mosligi, o'qilishi, testlar. Formatlash kabi narsalarni linter hal qilishi kerak, odam emas. Izohni savol yoki taklif shaklida, sababi bilan yozaman; majburiy va ixtiyoriy izohlarni ajrataman. Yaxshi qilingan joyni ham aytaman. Katta kelishmovchilik bo'lsa, qisqa qo'ng'iroqda gaplashaman.
+K: mantiq,to'g'ri,chekka holat; xavfsiz,arxitektura,test; linter,format; sabab,taklif,savol; majburiy,ixtiyoriy,hurmat
+T: Real misol keltiring: review'da topgan muhim xatoingiz.
+
+Q: Juniorga qanday yordam berasiz?
+A: Tayyor javob berishdan oldin u nimani sinab ko'rganini so'rayman va o'ylash yo'lini ko'rsataman. Vazifalarni murakkablik bo'yicha tanlab beraman, birgalikda kod yozaman (pair programming), review'da sababini tushuntiraman. Muntazam qisqa uchrashuvlarda qiyinchiliklarni so'rayman. Maqsad — u keyingi safar mustaqil hal qilsin. Savol berishdan qo'rqmaydigan muhit yaratish ham shu ishning bir qismi.
+K: so'ra,o'ylash,yo'nalt; pair,birga; review,tushuntir; mustaqil,o'sish,muhit
+
+Q: Muddat siqilganda sifatni qanday saqlaysiz?
+A: Avval hajmni boshqaraman: eng muhim ssenariyni ajratib, qolganini keyingi bosqichga ko'chirishni taklif qilaman. Sifatning minimal chegarasi o'zgarmaydi: asosiy yo'l testi, xatolarni ushlash, xavfsizlik. Vaqtincha yechim qo'yilsa, uni ochiq yozib, texnik qarz sifatida backlog'ga kiritaman va qachon qaytishni kelishaman. Menejerga xavfni oddiy tilda aytaman, qarorni birga qabul qilamiz.
+K: hajm,scope,muhim; minimal,test,xavfsiz; texnik qarz,backlog,yozib; menejer,xavf,kelish
+
+Q: Production'da siz sababchi bo'lgan xato haqida ayting.
+A: Halol misol tanlang. Qisqa ayting: nima buzildi, qanday sezildi, birinchi navbatda nima qildingiz (rollback yoki hotfix), jamoani qanday xabardor qildingiz, asl sabab nima edi va takrorlanmasligi uchun nima o'zgardi: test, monitoring, release tekshiruvi. Boshqalarni ayblamang. "Menda bunday bo'lmagan" degan javob tajriba kamligi yoki ochiq emaslik belgisi sifatida qabul qilinadi.
+K: nima buzildi,xato; rollback,hotfix,tuzat; xabar,jamoa; sabab,root cause; test,monitoring,oldini ol
+
+Q: Nega ish joyingizni o'zgartirmoqchisiz?
+A: Ijobiy tomondan javob bering: nimaga intilyapsiz (kattaroq mas'uliyat, murakkabroq mahsulot, jamoadan o'rganish) va bu vakansiya shunga qanday mos. Oldingi rahbar yoki jamoani yomonlamang — suhbatdosh sizni kelajakda ham shunday gapiradi deb o'ylaydi. Qisqa va aniq: hozirgi joyda nimani o'rgandim, endi qaysi bosqichga tayyorman. Javob kompaniya haqida o'rganganingiz bilan bog'lansa, kuchli bo'ladi.
+K: o'sish,mas'uliyat,murakkab; mahsulot,kompaniya,mos; o'rgandim,tajriba; ijobiy,intil,maqsad
+
+Q: Texnik qarzni menejerga qanday tushuntirasiz?
+A: Kod terminlari bilan emas, biznes ta'siri bilan: "har yangi to'lov usuli bir hafta oladi, tozalansa ikki kun bo'ladi" yoki "shu modulda oyiga bir necha xato chiqadi". Raqam va misol yig'aman. Hammasini bir yo'la qayta yozishni so'ramayman — kichik bosqichlar, har sprintda ajratilgan ulush yoki yangi xususiyat bilan birga tozalashni taklif qilaman va natijani ko'rsataman.
+K: biznes,ta'sir,vaqt,pul; raqam,misol; bosqich,sprint,asta; natija,o'lcha,xato kamay
+
+@htmlcss
+Q: Brauzer sahifani qanday chizadi?
+A: HTML parse qilinib DOM, CSS'dan CSSOM hosil bo'ladi; ular birlashib render daraxtini beradi. Keyin layout (o'lcham va joylashuv), paint (piksellar) va composite (qatlamlarni yig'ish) bosqichlari. CSS renderni, defer/async'siz skript esa HTML parse qilishni to'xtatadi. Shuning uchun muhim CSS'ni kichik tutish, skriptlarga defer yoki module qo'yish, shrift va asosiy rasmni erta yuklash birinchi chizishni tezlashtiradi.
+K: dom,cssom; layout; paint,composite; blocking,to'xtat,defer,async
+
+Q: Reflow, repaint va composite farqi? Animatsiyada nimani o'zgartirasiz?
+A: Reflow (layout) — o'lcham yoki joylashuv o'zgarganda qayta hisoblash, eng qimmati. Repaint — faqat ko'rinish (rang, soya) o'zgarsa. Composite — tayyor qatlamlarni ko'chirish yoki shaffofligini o'zgartirish, odatda GPU'da va asosiy oqimni band qilmaydi. Shuning uchun animatsiyani width, top, left o'rniga transform va opacity bilan qilaman. DOM o'lchamini o'qish va yozishni aralashtirmaslik "layout thrashing"ning oldini oladi.
+C: .panel { transition: transform .25s, opacity .25s; }\n.panel.hidden { transform: translateY(12px); opacity: 0; }
+K: layout,reflow; repaint,rang; composite,gpu; transform,opacity; thrashing,o'qish,yozish
+
+Q: Core Web Vitals nima va ularni qanday yaxshilaysiz?
+A: Uch ko'rsatkich: LCP — asosiy mazmun chiqish vaqti (yaxshi: 2,5 s gacha), INP — foydalanuvchi harakatiga javob (200 ms gacha), CLS — sahifa sakrashi (0,1 gacha). LCP uchun server javobi, asosiy rasm va render-blocking resurslar; INP uchun uzun vazifalarni bo'lish va kam render; CLS uchun rasm va reklama joyini oldindan ajratish, shriftni to'g'ri yuklash. Real foydalanuvchi ma'lumotini ham kuzataman, faqat Lighthouse emas.
+K: lcp; inp; cls; rasm,server,preload; uzun vazifa,long task; o'lcham,joy; real foydalanuvchi,rum,field
+
+Q: HTTP keshlash qanday ishlaydi?
+A: Cache-Control brauzerga javobni qancha saqlashni aytadi. Nomida hash bor statik fayllarga uzoq max-age va immutable, HTML'ga esa no-cache beraman — saqlanadi, lekin har safar serverdan tekshiriladi. Tekshirishda ETag yoki Last-Modified yuboriladi va o'zgarmagan bo'lsa 304 qaytadi. no-store umuman saqlamaslik, maxfiy ma'lumot uchun. CDN va service worker keshi alohida qatlam, ularni yangilash strategiyasini ham o'ylash kerak.
+C: Cache-Control: public, max-age=31536000, immutable\nCache-Control: no-cache
+K: cache-control,max-age; etag,304; hash,immutable; no-cache,no-store; cdn,service worker
+
+Q: CORS nima va xatoni qanday hal qilasiz?
+A: Brauzer boshqa origin'ga (domen, port yoki protokol farqli) so'rov javobini JavaScript'ga faqat server ruxsat bersa ko'rsatadi: Access-Control-Allow-Origin sarlavhasi. Ayrim so'rovlardan oldin OPTIONS preflight yuboriladi. Cookie bilan ishlansa aniq origin va Allow-Credentials kerak, yulduzcha ishlamaydi. Frontenddan "o'chirib" bo'lmaydi: server sozlanadi yoki o'z backend/proxy orqali so'rov yuboriladi. CORS serverni himoya qilmaydi, faqat brauzerdagi foydalanuvchini.
+K: origin,domen; access-control,server; preflight,options; credentials,cookie; proxy,backend
+
+Q: XSS nima va undan qanday himoyalanasiz?
+A: XSS — hujumchi skripti sizning saytingiz nomidan ishlashi: saqlangan, aks ettirilgan yoki DOM turlari. React matnni avtomatik escape qiladi, xavf dangerouslySetInnerHTML, innerHTML, foydalanuvchi bergan URL (javascript:) va uchinchi tomon skriptlarida. HTML ko'rsatish shart bo'lsa DOMPurify bilan tozalayman. Content-Security-Policy ikkinchi himoya chizig'i. Tokenni HttpOnly cookie'da saqlash o'g'irlanishini qiyinlashtiradi, lekin XSS'ning o'zini yo'qotmaydi.
+K: skript; escape,react; dangerouslysetinnerhtml,innerhtml,url; sanitize,dompurify,tozala; csp,httponly
+
+Q: CSRF nima?
+A: Foydalanuvchi tizimga kirgan paytda boshqa sayt uning nomidan so'rov yuboradi, brauzer esa cookie'ni o'zi qo'shadi. Himoya: SameSite=Lax yoki Strict cookie, o'zgartiruvchi so'rovlarda CSRF token, serverda Origin tekshiruvi, GET bilan holat o'zgartirmaslik. HttpOnly bu yerda yordam bermaydi. Authorization sarlavhasidagi token avtomatik qo'shilmaydi, shuning uchun CSRF xavfi kamroq, ammo XSS xavfi muhimroq bo'lib qoladi.
+K: cookie,avtomatik,nomidan; samesite; token; origin,get; authorization,xss
+
+Q: CSS'ni tashkil qilishda Tailwind, CSS Modules va CSS-in-JS'ni qanday solishtirasiz?
+A: Tailwind — tez yozish, bitta dizayn shkalasi, ishlatilmagan klass build'ga kirmaydi; kamchiligi uzun className va o'rganish. CSS Modules — oddiy CSS, klasslar lokal, runtime xarajati yo'q. Runtime CSS-in-JS dinamik uslubga qulay, lekin ishlash paytida xarajat va server komponentlari bilan cheklov bor; zero-runtime variantlar buni yumshatadi. Tanlov jamoa tajribasi, dizayn tizimi va performance talabiga bog'liq.
+K: tailwind,utility; modules,lokal,scope; css-in-js,runtime; jamoa,dizayn tizim,performance,tanlov

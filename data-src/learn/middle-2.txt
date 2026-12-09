@@ -1,0 +1,110 @@
+@js
+Q: Uzun hisob-kitob interfeysni qotiryapti. Event loop nuqtai nazaridan nima qilasiz?
+A: 50 ms dan uzun vazifa asosiy oqimni band qiladi: klik va chizish kutib qoladi. Variantlar: ishni bo'laklarga bo'lib, orasida brauzerga navbat berish (scheduler.yield yoki setTimeout), og'ir hisobni Web Worker'ga ko'chirish, keraksiz hisobni kamaytirish yoki serverga o'tkazish. Promise bilan bo'lish yordam bermaydi: microtask'lar chizishdan oldin to'liq bajariladi. DevTools Performance panelida natijani tekshiraman.
+K: uzun,long task,asosiy oqim; bo'lak,yield,settimeout; worker; microtask,promise; performance,o'lcha
+
+Q: Xotira oqishi (memory leak) qayerdan chiqadi va qanday topasiz?
+A: Ko'p sabablar: tozalanmagan listener, interval va obunalar; DOM'dan o'chirilgan, lekin o'zgaruvchida qolgan elementlar; cheksiz o'sadigan kesh; closure ushlab turgan katta obyektlar. React'da useEffect cleanup'i unutilishi eng keng tarqalgani. Topish: Chrome Memory panelida harakatni takrorlab, heap snapshot'larni solishtiraman va "detached" tugunlarni qidiraman. Kesh uchun cheklov yoki WeakMap ishlataman.
+K: listener,interval,obuna; cleanup,tozala; detached,dom,kesh; snapshot,memory,devtools; weakmap,cheklov
+
+Q: ES modullar va CommonJS farqi, tree shaking nima?
+A: ES modul import/export'i statik: bog'lanishlar kodni bajarmasdan ma'lum bo'ladi, shu tufayli bundler ishlatilmagan eksportlarni olib tashlaydi — bu tree shaking. CommonJS'da require dinamik va oddiy funksiya, tahlil qilish qiyin. Nomli eksport, package.json'dagi sideEffects va ESM versiyali kutubxona yordam beradi. Dinamik import() esa kodni alohida bo'lakka chiqarib, kerak paytda yuklaydi.
+C: const Chart = lazy(() => import("./Chart.jsx"));
+K: statik,import,export; commonjs,require,dinamik; tree shaking,ishlatilmagan; sideeffects,esm; import(),lazy
+
+Q: TypeScript'da type va interface farqi?
+A: Ikkalasi ham obyekt shaklini tasvirlaydi. interface extends bilan kengayadi va bir xil nom bilan qayta e'lon qilinsa birlashadi (declaration merging) — kutubxona turlarini kengaytirishda qulay. type esa union, tuple, primitiv taxallus, mapped va conditional turlarni ifodalay oladi. Amalda jamoa bitta qoidani tanlaydi: masalan, ommaviy obyekt shakllari uchun interface, qolganiga type. Muhimi izchillik.
+K: obyekt,shakl; extends,merging,birlash; union,tuple,mapped; izchil,qoida
+
+Q: Generics nima uchun kerak? Misol yozing.
+A: Generic — turni parametr qilish: funksiya yoki komponent turli turlar bilan ishlaydi, lekin tur ma'lumoti yo'qolmaydi. any'dan farqi shu — natija turi kirishga bog'lanib qoladi. extends bilan cheklov qo'yiladi, keyof bilan kalitlar xavfsiz tekshiriladi. Jadval, select, api funksiyalari generics uchun tabiiy joy. Haddan ortiq murakkab generic o'qilishni buzadi, soddasini afzal ko'raman.
+C: function pluck<T, K extends keyof T>(list: T[], key: K): T[K][] {\n  return list.map(item => item[key]);\n}
+K: parametr,tur; any,yo'qol,saqla; extends,keyof,cheklov; massiv,jadval,api
+
+Q: any, unknown va never farqi?
+A: any tur tekshiruvini o'chiradi — xato runtime'ga o'tib ketadi. unknown ham istalgan qiymatni qabul qiladi, lekin ishlatishdan oldin tekshirish (typeof, in, type guard) talab qiladi, shuning uchun tashqi ma'lumot va catch xatosi uchun mos. never — hech qachon bo'lmaydigan qiymat: doim xato tashlaydigan funksiya yoki union'ning barcha variantlari ko'rib bo'lingan holat. U exhaustive tekshiruvda juda foydali.
+K: any,o'chir; unknown,tekshir,guard; never,hech qachon; exhaustive,switch
+
+Q: Discriminated union nima va nega foydali?
+A: Har variantda umumiy "belgi" maydoni (masalan status) bo'lgan union. Shu maydonni tekshirgach, TypeScript qaysi variant ekanini biladi va faqat o'sha maydonlarga ruxsat beradi. So'rov holatlarini isLoading, error, data kabi alohida bayroqlar o'rniga shunday yozsa, imkonsiz kombinatsiyalar umuman yozilmaydi. switch oxirida never tekshiruvi yangi variant unutilsa xato beradi.
+C: type State =\n  | { status: "loading" }\n  | { status: "error"; message: string }\n  | { status: "ok"; data: User[] };
+K: umumiy maydon,status,tag; narrow,toraytir; imkonsiz,bayroq; never,exhaustive
+
+Q: Partial, Pick, Omit va Record nima qiladi?
+A: Bular mavjud turdan yangisini yasaydi, takroriy yozuvni kamaytiradi. Partial barcha maydonni ixtiyoriy qiladi (yangilash formasi). Pick faqat tanlangan maydonlarni oladi, Omit ko'rsatilganlarni chiqarib tashlaydi. Record kalitlar to'plamidan obyekt turini tuzadi. Ular mapped types asosida yozilgan, kerak bo'lsa o'zim ham shunga o'xshash tur yoza olaman.
+C: type UserPatch = Partial<Omit<User, "id">>;\ntype Roles = Record<"admin" | "user", string[]>;
+K: partial,ixtiyoriy; pick,tanla; omit,chiqar; record,kalit; mapped
+
+Q: TypeScript bor ekan, API javobini nega yana tekshirish kerak?
+A: TypeScript turlari build'da o'chib ketadi — runtime'da hech narsani tekshirmaydi. Server boshqa shaklda javob bersa, `as User` yozuvi faqat kompilyatorni aldaydi va xato uzoq joyda chiqadi. Muhim chegaralarda (API, localStorage, URL parametrlari) Zod kabi sxema bilan tekshiraman va turni o'sha sxemadan chiqarib olaman. Yana bir yo'l — OpenAPI'dan tur va klient generatsiya qilish.
+C: const User = z.object({ id: z.number(), name: z.string() });\ntype User = z.infer<typeof User>;\nconst user = User.parse(await res.json());
+K: runtime,o'chib,compile; as,alda; zod,sxema,validatsiya; api,chegara; openapi,generatsiya
+
+@react
+Q: React'da render va commit bosqichlarini tushuntiring.
+A: Render bosqichida React komponent funksiyalarini chaqirib, yangi element daraxtini oldingisi bilan solishtiradi; bu bosqich toza bo'lishi kerak, chunki to'xtatilishi yoki qayta boshlanishi mumkin. Commit bosqichida farqlar DOM'ga yoziladi, ref'lar ulanadi, avval useLayoutEffect, keyin useEffect ishlaydi. Element turi o'zgarsa yoki key almashsa, eski subtree o'chib, state yo'qoladi va yangisi yaratiladi.
+K: render,solishtir,reconcil; toza,pure; commit,dom; uselayouteffect,useeffect; tur,key,state yo'qol
+
+Q: useTransition va useDeferredValue qachon kerak?
+A: Ikkalasi ham yangilanishni "shoshilinch emas" deb belgilaydi: input darhol javob beradi, og'ir ro'yxat esa orqa fonda, to'xtatib turiladigan tarzda render bo'ladi. startTransition'ni setter o'zimda bo'lsa, useDeferredValue'ni qiymat tashqaridan kelsa ishlataman. Bu debounce emas: kechikish belgilanmaydi va tarmoq so'rovlarini kamaytirmaydi. Deferred ishlashi uchun og'ir komponent memo qilingan bo'lishi kerak.
+C: const [isPending, startTransition] = useTransition();\nstartTransition(() => setFilter(value));
+K: shoshilinch emas,transition; input,javob; og'ir,ro'yxat; debounce,farq; memo,deferred
+
+Q: Qaysi holatlarda useEffect kerak emas?
+A: Props yoki state'dan hisoblanadigan qiymatni effect va qo'shimcha state bilan emas, render ichida hisoblayman (og'ir bo'lsa useMemo). Foydalanuvchi harakatiga javob (so'rov yuborish, bildirishnoma) handlerda bo'ladi. Props o'zgarganda state'ni nollash uchun komponentga key beraman. Zanjirli effectlar ortiqcha render va xato keltiradi. Effect — faqat tashqi tizim bilan sinxronlash uchun; ma'lumot olishda esa kutubxona yoki framework yaxshiroq.
+K: hisobla,derived,render; handler,hodisa; key,nolla; tashqi tizim,sinxron; kutubxona,query
+
+Q: useEffect va useLayoutEffect farqi?
+A: useEffect odatda brauzer ekranni chizgandan keyin ishlaydi va chizishni to'xtatmaydi. useLayoutEffect DOM yangilanishi bilanoq, chizishdan oldin sinxron ishlaydi — element o'lchamini o'lchab, joylashuvni (tooltip, popover) miltillashsiz tuzatish uchun. U chizishni kechiktiradi, shuning uchun faqat kerak joyda. Server render'da bu effect ishlamaydi, buni ham hisobga olish kerak.
+K: chizish,paint; sinxron,oldin; o'lcha,tooltip,miltilla; kechiktir,server
+
+Q: Context katta ilovada performance muammosi bo'lsa nima qilasiz?
+A: Context value o'zgarganda uni o'qiydigan hamma komponent render bo'ladi, memo ham to'xtatmaydi. Yechimlar: contextni mavzu bo'yicha bo'lish (state va dispatch alohida), value'ni memo qilish, state'ni pastroqqa ko'chirish, ko'p va tez o'zgaradigan ma'lumot uchun selektorli store (Zustand, Redux) ishlatish. Avval Profiler bilan haqiqatan muammo borligini tekshiraman.
+K: iste'molchi,hammasi render; bo'l,split; usememo,value; selector,store,zustand,redux; profiler
+
+Q: Server holatini TanStack Query bilan boshqarishning afzalligi?
+A: Server ma'lumoti keshlanadi, takroriy so'rovlar birlashtiriladi, eskirgach fonda yangilanadi, loading va error holati tayyor. staleTime ma'lumot qancha "yangi" sanalishini, gcTime esa ishlatilmagan kesh qancha saqlanishini belgilaydi. Mutatsiyadan keyin tegishli kalitni invalidate qilaman; tez javob kerak bo'lsa optimistic update va xatoda orqaga qaytarish. Query key'ga so'rovning barcha parametrlari kirishi shart.
+C: const { data, isPending } = useQuery({\n  queryKey: ["users", page],\n  queryFn: () => getUsers(page),\n  staleTime: 30_000,\n});
+K: kesh,cache; staletime,gctime; invalidate,mutatsiya; optimistic; query key,parametr
+
+Q: Redux Toolkit, Zustand va Context'dan qaysi birini tanlaysiz?
+A: Context — kam o'zgaradigan qiymatlarni yetkazish vositasi, store emas. Zustand — kichik va oddiy API, selektor bilan faqat kerakli komponent yangilanadi. Redux Toolkit — katta jamoa, murakkab biznes mantiq, qat'iy tartib va kuchli DevTools kerak bo'lsa; RTK Query ham bor. Avval server holatini alohida kutubxonaga bersam, global klient holati ko'pincha juda kichik chiqadi.
+K: context,kam o'zgar; zustand,sodda,selector; redux,katta,devtools,qat'iy; server holat,query,alohida
+
+Q: React 19'dagi Actions, useOptimistic va use nimani soddalashtiradi?
+A: Action — async o'zgartirishni transition ichida bajarish: useActionState action qaytargan natijani (masalan xato matnini) va isPending holatini o'zi yuritadi, useFormStatus forma ichida yuborilish holatini beradi. useOptimistic server javobini kutmay vaqtinchalik natijani ko'rsatadi va action tugagach haqiqiy holatga qaytadi. use() Promise yoki context'ni render ichida o'qiydi va Suspense bilan ishlaydi; Promise'ni har render'da yangidan yaratmaslik kerak.
+C: const [error, save, isPending] = useActionState(\n  async (prev, formData) => updateName(formData.get("name")),\n  null\n);
+K: action,async; useactionstate,ispending; useoptimistic; use(),suspense,promise; forma
+
+Q: Testlash strategiyangiz qanday?
+A: Ko'p foydani komponent va integratsiya testlari beradi: Testing Library bilan foydalanuvchi ko'zi bilan (rol, matn bo'yicha) tekshiraman, ichki state'ni emas. Sof funksiyalarga unit test, eng muhim yo'llarga (login, to'lov) bir nechta E2E test (Playwright). Tarmoqni MSW bilan taqlid qilaman. Coverage raqami maqsad emas — xavfli joylar qoplanishi muhim. Beqaror testni darhol tuzataman, aks holda ishonch yo'qoladi.
+K: unit; integratsiya,komponent,testing library; e2e,playwright; msw,mock; xulq,foydalanuvchi,coverage
+
+Q: Vite kabi build vositasi nima qiladi va bundle'ni qanday kichraytirasiz?
+A: Dev rejimida modullarni talab bo'yicha, tez va hot reload bilan beradi; production uchun esa bundle yig'adi: minifikatsiya, tree shaking, bo'laklarga ajratish, fayl nomiga hash. Kichraytirish: bundle tahlili, og'ir kutubxonani yengil muqobilga almashtirish, route bo'yicha lazy loading, faqat kerakli funksiyani import qilish. VITE_ prefiksli o'zgaruvchilar brauzerga ochiq — maxfiy kalit qo'yilmaydi.
+K: dev,hot reload; minifik,tree shaking,hash; lazy,split; tahlil,analyzer,kutubxona; env,maxfiy
+
+@case
+Q: 10 000 qatorli jadval sekin ishlayapti. Qanday yechasiz?
+A: Avval Profiler va Performance bilan sababni aniqlayman: render, DOM hajmi, saralash yoki tarmoq. Keyin: serverda sahifalash, filtr va saralash; klientda bo'lsa virtualizatsiya (faqat ko'rinayotgan qatorlar DOM'da), og'ir hisobni useMemo, qidiruvni transition yoki debounce, qator komponentini memo va barqaror key. Foydalanuvchiga haqiqatan 10 000 qator kerakmi, deb mahsulot tomonidan ham so'rayman.
+K: profiler,o'lcha; virtualiz,windowing; server,sahifa,pagination; memo,usememo,key; debounce,transition
+
+Q: Filtr va sahifalash holatini qayerda saqlaysiz?
+A: Havolani ulashish, orqaga tugmasi va yangilashda saqlanishi kerak bo'lgani uchun URL query parametrlarida. URL yagona manba: komponent undan o'qiydi, o'zgartirishda URL'ni yangilaydi, query kalitiga shu parametrlar kiradi. Qiymatlarni tekshiraman va standartlarini belgilayman. Har harfda tarixga yozuv qo'shmaslik uchun qidiruvda replace va debounce ishlataman. Alohida state bilan nusxalash sinxronlash xatolarini keltiradi.
+K: url,query parametr; ulash,orqaga,yangila; yagona manba; replace,debounce,tekshir
+
+Q: Real vaqtli bildirishnomalar kerak. WebSocket, SSE yoki polling?
+A: Ehtiyojga qarab. Kam o'zgaradigan va bir necha o'n soniya kechikish mumkin bo'lsa — polling eng sodda. Faqat serverdan klientga oqim bo'lsa SSE: oddiy HTTP, avtomatik qayta ulanadi. Ikki tomonlama va tez-tez (chat, o'yin) bo'lsa WebSocket, lekin qayta ulanish, heartbeat, autentifikatsiya va masshtablashni o'ylash kerak. Har holatda uzilishdan keyin o'tkazib yuborilgan xabarlarni olish va takrorlarni id bo'yicha tozalashni loyihalayman.
+K: polling,sodda; sse,server; websocket,ikki tomonlama; qayta ulan,reconnect; id,takror,o'tkaz
+
+Q: Katta fayl yuklash funksiyasini loyihalang.
+A: Klientda hajm va turni tekshiraman (server baribir qayta tekshiradi). Katta faylni bo'laklab yuboraman, har bo'lakni alohida qayta urinish va uzilsa davom ettirish mumkin bo'ladi. Imkon bo'lsa server bergan imzoli URL orqali to'g'ridan-to'g'ri obyekt omboriga. Progress, bekor qilish, bir nechta faylni cheklangan parallellik bilan yuklash, sahifadan chiqishda ogohlantirish va xato xabarlari ham kerak.
+K: hajm,tur,tekshir; bo'lak,chunk,davom; progress,bekor; imzoli,presigned,url; retry,parallel,xato
+
+Q: Xato faqat ba'zi foydalanuvchilarda chiqyapti, sizda esa yo'q. Qanday topasiz?
+A: Ma'lumot yig'aman: error monitoring (Sentry) stack trace va source map, brauzer, qurilma, versiya, foydalanuvchi harakatlari. Umumiy belgini qidiraman: eski brauzer, sekin tarmoq, boshqa til yoki vaqt mintaqasi, bo'sh yoki g'ayrioddiy ma'lumot, eski kesh. Shu sharoitni takrorlayman. Tuzatishga test qo'shaman. Ma'lumot yetmasa, log qo'shib, feature flag bilan bosqichma-bosqich chiqaraman.
+K: monitoring,sentry,log; source map,stack; brauzer,qurilma,tarmoq,umumiy; takrorla,reproduce; test,flag
+
+Q: Eski kod bazasini (jQuery yoki class komponentlar) yangilash kerak. Rejangiz?
+A: Hammasini birdan qayta yozmayman. Avval nima uchun kerakligi va muvaffaqiyat mezonini kelishaman. Muhim yo'llarni testlar bilan qoplayman, keyin bo'lak-bo'lak ko'chiraman: yangi xususiyatlar yangi stackda, eskisi tegilgan joyda yangilanadi. Ikki dunyo uchun aniq chegara va umumiy API qatlami. Har bosqich alohida release bo'ladi, orqaga qaytarish mumkin. Progressni ko'rinadigan qilaman.
+K: birdan emas,bosqich,asta; test; chegara,qatlam,yonma-yon; release,qaytar; mezon,maqsad
